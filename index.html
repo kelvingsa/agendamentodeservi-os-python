@@ -1,1 +1,1413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171515">
+  <title>Fio & Forma | Hair Club</title>
 
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+
+    :root {
+      --ink: #191817;
+      --paper: #f7f0e6;
+      --cream: #fffaf2;
+      --pink: #f5a9bd;
+      --coral: #ff7657;
+      --yellow: #f5d66f;
+      --blue: #9faeff;
+      --green: #b7ce9d;
+      --muted: #77716c;
+      --line: #ddd4c8;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --mono: "DM Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* CABEÇALHO */
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 78px;
+      padding: 12px max(24px, calc((100vw - 1180px) / 2));
+      background: rgba(247, 240, 230, .94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      font-family: var(--serif);
+      font-size: 23px;
+      font-style: italic;
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font: 8px var(--mono);
+      letter-spacing: 1.6px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .nav-login {
+      padding: 11px 15px;
+      border: 1px solid var(--ink);
+      border-radius: 3px;
+    }
+
+    /* APRESENTAÇÃO */
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr .95fr;
+      gap: 38px;
+      align-items: center;
+      padding-top: 62px;
+      padding-bottom: 65px;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: #70685f;
+      font: 9px var(--mono);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 660px;
+      margin: 0;
+      font: 700 clamp(54px, 7vw, 88px)/.98 var(--serif);
+      letter-spacing: -4px;
+    }
+
+    .hero h1 em {
+      color: var(--coral);
+      font-weight: 600;
+    }
+
+    .hero-copy {
+      max-width: 490px;
+      margin: 23px 0;
+      color: #6e6861;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 45px;
+      padding: 0 17px;
+      border: 1px solid var(--ink);
+      border-radius: 3px;
+      background: var(--ink);
+      color: #fff;
+      font: 700 10px var(--mono);
+      letter-spacing: .7px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: var(--ink);
+    }
+
+    .button-light {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .hero-note {
+      margin-top: 35px;
+      color: #8b8178;
+      font: 8px var(--mono);
+      letter-spacing: 1.3px;
+    }
+
+    /* ARTE DECORATIVA */
+
+    .hero-art {
+      position: relative;
+      min-height: 390px;
+      background: var(--pink);
+      border: 1px solid var(--ink);
+      overflow: hidden;
+    }
+
+    .hero-art::before {
+      position: absolute;
+      top: 35px;
+      left: 10%;
+      width: 250px;
+      height: 250px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .hero-art::after {
+      position: absolute;
+      right: -40px;
+      bottom: -90px;
+      width: 310px;
+      height: 310px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .art-sun {
+      position: absolute;
+      top: 55px;
+      right: 65px;
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 1px solid var(--ink);
+    }
+
+    .art-oval {
+      position: absolute;
+      z-index: 2;
+      left: 30%;
+      bottom: 10%;
+      width: 190px;
+      height: 280px;
+      border: 1px solid var(--ink);
+      border-radius: 48% 48% 8px 8px;
+      background: var(--blue);
+      transform: rotate(13deg);
+    }
+
+    .art-oval::before {
+      position: absolute;
+      top: 30px;
+      left: 24px;
+      width: 140px;
+      height: 190px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: var(--green);
+      content: "";
+    }
+
+    .art-word {
+      position: absolute;
+      z-index: 3;
+      right: 20px;
+      bottom: 25px;
+      font: italic 700 38px/.9 var(--serif);
+      text-align: right;
+      transform: rotate(-8deg);
+    }
+
+    .art-sticker {
+      position: absolute;
+      z-index: 4;
+      top: 22px;
+      left: 22px;
+      padding: 9px 12px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: var(--cream);
+      font: 9px var(--mono);
+      transform: rotate(-12deg);
+    }
+
+    /* FAIXA DECORATIVA */
+
+    .ticker {
+      overflow: hidden;
+      padding: 13px 0;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      background: var(--yellow);
+      white-space: nowrap;
+    }
+
+    .ticker span {
+      display: inline-block;
+      padding-left: 100%;
+      font: 10px var(--mono);
+      letter-spacing: 2px;
+    }
+
+    /* SEÇÕES */
+
+    .section {
+      padding-top: 76px;
+      padding-bottom: 76px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 25px;
+      margin-bottom: 25px;
+    }
+
+    .section-head h2,
+    .booking-intro h2,
+    .objectives h2 {
+      margin: 0;
+      font: 600 clamp(31px, 4vw, 45px)/1.1 var(--serif);
+      letter-spacing: -1px;
+    }
+
+    .section-head h2 em,
+    .booking-intro h2 em,
+    .objectives h2 em {
+      color: var(--coral);
+    }
+
+    .section-head > p {
+      max-width: 340px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    /* CATÁLOGO */
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .service-card {
+      min-height: 205px;
+      padding: 20px;
+      border: 1px solid var(--ink);
+      background: var(--cream);
+    }
+
+    .service-card:nth-child(2) {
+      background: var(--blue);
+    }
+
+    .service-card:nth-child(3) {
+      background: var(--yellow);
+    }
+
+    .service-card:nth-child(4) {
+      background: var(--green);
+    }
+
+    .service-card:nth-child(5) {
+      background: var(--pink);
+    }
+
+    .service-card:nth-child(6) {
+      background: #e9d8cb;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font: 8px var(--mono);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .service-card h3 {
+      margin: 28px 0 8px;
+      font: 600 24px var(--serif);
+    }
+
+    .service-card p {
+      min-height: 36px;
+      color: #514c46;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .service-price {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(25, 24, 23, .35);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* FUNCIONÁRIOS */
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .employee {
+      padding: 15px;
+      border: 1px solid var(--ink);
+      background: var(--cream);
+    }
+
+    .employee:nth-child(2) {
+      transform: translateY(12px);
+    }
+
+    .employee:nth-child(3) {
+      background: var(--pink);
+    }
+
+    .employee:nth-child(4) {
+      background: var(--blue);
+    }
+
+    .employee-avatar {
+      display: grid;
+      aspect-ratio: 1 / .82;
+      place-items: center;
+      background: var(--yellow);
+      border: 1px solid var(--ink);
+      font: italic 50px var(--serif);
+    }
+
+    .employee:nth-child(2) .employee-avatar {
+      background: var(--green);
+    }
+
+    .employee:nth-child(3) .employee-avatar {
+      background: var(--cream);
+    }
+
+    .employee:nth-child(4) .employee-avatar {
+      background: var(--pink);
+    }
+
+    .employee h3 {
+      margin: 13px 0 4px;
+      font: 600 18px var(--serif);
+    }
+
+    .employee p {
+      margin: 0;
+      color: #625c55;
+      font-size: 9px;
+    }
+
+    /* AGENDAMENTO */
+
+    .booking {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 35px;
+      padding: 42px;
+      border: 1px solid var(--ink);
+      background: var(--green);
+    }
+
+    .booking-intro p {
+      max-width: 290px;
+      color: #59634e;
+      font-size: 11px;
+      line-height: 1.9;
+    }
+
+    .booking-form {
+      padding: 25px;
+      background: var(--cream);
+      border: 1px solid var(--ink);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 10px;
+      border: 1px solid #c9c0b4;
+      border-radius: 2px;
+      background: #fff;
+      color: var(--ink);
+      font: 11px var(--sans);
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--coral);
+      outline-offset: 1px;
+    }
+
+    .booking-form .button {
+      width: 100%;
+    }
+
+    /* TABELA DE HORÁRIOS */
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--ink);
+      background: var(--cream);
+    }
+
+    table {
+      width: 100%;
+      min-width: 650px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      padding: 14px;
+      background: var(--ink);
+      color: white;
+      font: 9px var(--mono);
+      letter-spacing: 1px;
+    }
+
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 10px;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f1e8dd;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 8px;
+      border: 1px solid var(--ink);
+      border-radius: 20px;
+      font: 8px var(--mono);
+    }
+
+    .available {
+      background: var(--green);
+    }
+
+    .busy {
+      background: var(--pink);
+    }
+
+    /* OBJETIVOS */
+
+    .objectives {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 35px;
+      padding: 35px;
+      background: var(--blue);
+      border: 1px solid var(--ink);
+    }
+
+    .objective-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .objective-item {
+      padding: 17px;
+      border: 1px solid var(--ink);
+      background: var(--cream);
+    }
+
+    .objective-item b {
+      font: 9px var(--mono);
+    }
+
+    .objective-item h3 {
+      margin: 13px 0 6px;
+      font: 600 18px var(--serif);
+    }
+
+    .objective-item p {
+      margin: 0;
+      color: #625c55;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    /* LOGIN */
+
+    .login-area {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+      padding: 40px;
+      background: var(--pink);
+      border: 1px solid var(--ink);
+    }
+
+    .login-area p {
+      max-width: 350px;
+      color: #66535a;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .login-card {
+      padding: 24px;
+      border: 1px solid var(--ink);
+      background: var(--cream);
+    }
+
+    .login-card h3 {
+      margin: 0 0 18px;
+      font: 600 25px var(--serif);
+    }
+
+    .login-card .button {
+      width: 100%;
+    }
+
+    .login-note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    /* RODAPÉ */
+
+    .footer {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 30px;
+      align-items: start;
+      padding: 32px 0 40px;
+      border-top: 1px solid var(--ink);
+    }
+
+    .footer p {
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .members {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .members span {
+      padding: 8px 10px;
+      border: 1px solid var(--ink);
+      background: var(--yellow);
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .class-name {
+      margin-top: 15px;
+      color: var(--ink) !important;
+      font: 10px var(--mono);
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .booking {
+        padding: 25px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .shell {
+        width: min(100% - 30px, 560px);
+      }
+
+      .topbar {
+        position: static;
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 13px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 40px;
+      }
+
+      .hero h1 {
+        font-size: 58px;
+      }
+
+      .hero-art {
+        min-height: 310px;
+      }
+
+      .section {
+        padding-top: 52px;
+        padding-bottom: 52px;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head > p {
+        margin-top: 12px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .booking,
+      .objectives,
+      .login-area {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+
+      .booking-form {
+        padding: 17px;
+      }
+
+      .field-grid,
+      .objective-list {
+        grid-template-columns: 1fr;
+      }
+
+      .footer {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="topbar">
+    <a class="brand" href="#inicio">
+      <span class="brand-mark">F</span>
+      <span>
+        FIO & FORMA
+        <small>HAIR CLUB / STUDIO</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#horarios">Horários</a>
+      <a href="#objetivos">Objetivos</a>
+      <a class="nav-login" href="#login">Área do cliente ↗</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- APRESENTAÇÃO -->
+    <section class="hero shell" id="inicio">
+      <div>
+        <p class="eyebrow">HAIR CLUB • BELEZA COM HORA MARCADA</p>
+
+        <h1>
+          Seu cabelo.<br>
+          Seu momento.<br>
+          <em>Seu estilo.</em>
+        </h1>
+
+        <p class="hero-copy">
+          Um espaço para descobrir novos estilos, conhecer profissionais
+          e organizar seu próximo atendimento. Escolha o serviço, encontre
+          um horário e planeje sua transformação.
+        </p>
+
+        <div class="actions">
+          <a class="button" href="#agendamento">
+            AGENDAR HORÁRIO <span>↗</span>
+          </a>
+
+          <a class="button button-light" href="#servicos">
+            VER SERVIÇOS ↓
+          </a>
+        </div>
+
+        <p class="hero-note">
+          CORTE • CUIDADO • EXPRESSÃO • PERSONALIDADE
+        </p>
+      </div>
+
+      <div class="hero-art" aria-label="Composição gráfica decorativa">
+        <span class="art-sticker">GOOD HAIR<br>GOOD MOOD</span>
+        <div class="art-sun"></div>
+        <div class="art-oval"></div>
+        <div class="art-word">MAKE<br>IT YOU.</div>
+      </div>
+    </section>
+
+    <div class="ticker">
+      <span>
+        FIO & FORMA ✳ SEU ESTILO, SEU TEMPO ✳ AGENDE ONLINE ✳
+        FIO & FORMA ✳
+      </span>
+    </div>
+
+    <!-- CATÁLOGO DE SERVIÇOS -->
+    <section class="section shell" id="servicos">
+
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">01 / CATÁLOGO</p>
+          <h2>Escolha seu <em>serviço.</em></h2>
+        </div>
+
+        <p>
+          Confira algumas opções disponíveis no salão.
+          Os valores são ilustrativos e podem ser atualizados
+          pelo estabelecimento.
+        </p>
+      </div>
+
+      <div class="service-grid">
+
+        <article class="service-card">
+          <div class="card-meta">
+            <span>01 / CORTE</span>
+            <span>✳</span>
+          </div>
+          <h3>Corte feminino</h3>
+          <p>Um corte personalizado para valorizar seu estilo.</p>
+          <div class="service-price">
+            <span>A partir de</span>
+            <strong>R$ 55,00</strong>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="card-meta">
+            <span>02 / CORTE</span>
+            <span>✳</span>
+          </div>
+          <h3>Corte masculino</h3>
+          <p>Clássico, moderno ou feito sob medida.</p>
+          <div class="service-price">
+            <span>A partir de</span>
+            <strong>R$ 35,00</strong>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="card-meta">
+            <span>03 / FINALIZAÇÃO</span>
+            <span>✳</span>
+          </div>
+          <h3>Escova</h3>
+          <p>Finalização com movimento, brilho e cuidado.</p>
+          <div class="service-price">
+            <span>A partir de</span>
+            <strong>R$ 45,00</strong>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="card-meta">
+            <span>04 / TRATAMENTO</span>
+            <span>✳</span>
+          </div>
+          <h3>Hidratação</h3>
+          <p>Um momento de cuidado para seus fios.</p>
+          <div class="service-price">
+            <span>A partir de</span>
+            <strong>R$ 70,00</strong>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="card-meta">
+            <span>05 / COLORAÇÃO</span>
+            <span>✳</span>
+          </div>
+          <h3>Coloração</h3>
+          <p>Renove seu visual com uma nova cor.</p>
+          <div class="service-price">
+            <span>A partir de</span>
+            <strong>R$ 150,00</strong>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="card-meta">
+            <span>06 / TRATAMENTO</span>
+            <span>✳</span>
+          </div>
+          <h3>Reconstrução</h3>
+          <p>Tratamento intensivo para fortalecer os fios.</p>
+          <div class="service-price">
+            <span>A partir de</span>
+            <strong>R$ 90,00</strong>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- FUNCIONÁRIOS FICTÍCIOS -->
+    <section class="section shell" id="equipe">
+
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 / NOSSA EQUIPE</p>
+          <h2>Quem cuida do <em>seu visual.</em></h2>
+        </div>
+
+        <p>
+          Conheça os profissionais fictícios utilizados
+          nesta demonstração do sistema.
+        </p>
+      </div>
+
+      <div class="team-grid">
+
+        <article class="employee">
+          <div class="employee-avatar">A.</div>
+          <h3>Ana Souza</h3>
+          <p>Especialista em cortes e estilo</p>
+        </article>
+
+        <article class="employee">
+          <div class="employee-avatar">B.</div>
+          <h3>Bruno Lima</h3>
+          <p>Especialista em cortes masculinos</p>
+        </article>
+
+        <article class="employee">
+          <div class="employee-avatar">C.</div>
+          <h3>Camila Rocha</h3>
+          <p>Colorista e especialista em mechas</p>
+        </article>
+
+        <article class="employee">
+          <div class="employee-avatar">J.</div>
+          <h3>Joana Martins</h3>
+          <p>Especialista em tratamentos capilares</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- AGENDAMENTO -->
+    <section class="section shell" id="agendamento">
+
+      <div class="booking">
+
+        <div class="booking-intro">
+          <p class="eyebrow">03 / RESERVA</p>
+
+          <h2>
+            Vamos marcar<br>
+            <em>seu momento?</em>
+          </h2>
+
+          <p>
+            Preencha as informações para simular uma reserva.
+            Escolha o serviço, o profissional, o dia e o horário
+            desejados.
+          </p>
+
+          <p>
+            <strong>
+              Uma agenda organizada deixa tudo mais simples.
+            </strong>
+          </p>
+        </div>
+
+        <form class="booking-form" action="#" method="get">
+
+          <div class="field">
+            <label for="cliente">Nome completo</label>
+            <input
+              id="cliente"
+              name="cliente"
+              type="text"
+              placeholder="Digite seu nome"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="contato">Telefone ou e-mail</label>
+            <input
+              id="contato"
+              name="contato"
+              type="text"
+              placeholder="Seu contato"
+              required
+            >
+          </div>
+
+          <div class="field-grid">
+
+            <div class="field">
+              <label for="servico">Serviço</label>
+              <select id="servico" name="servico" required>
+                <option value="">Selecione</option>
+                <option>Corte feminino</option>
+                <option>Corte masculino</option>
+                <option>Escova</option>
+                <option>Hidratação</option>
+                <option>Coloração</option>
+                <option>Reconstrução</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="profissional">Profissional</label>
+              <select id="profissional" name="profissional" required>
+                <option value="">Selecione</option>
+                <option>Ana Souza</option>
+                <option>Bruno Lima</option>
+                <option>Camila Rocha</option>
+                <option>Joana Martins</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="field-grid">
+
+            <div class="field">
+              <label for="data">Data</label>
+              <input
+                id="data"
+                name="data"
+                type="date"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="horario">Horário</label>
+              <select id="horario" name="horario" required>
+                <option value="">Selecione</option>
+                <option>08:00</option>
+                <option>09:00</option>
+                <option>10:00</option>
+                <option>11:00</option>
+                <option>13:00</option>
+                <option>14:00</option>
+                <option>15:00</option>
+                <option>16:00</option>
+                <option>17:00</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="field">
+            <label for="observacao">Observações (opcional)</label>
+            <textarea
+              id="observacao"
+              name="observacao"
+              rows="3"
+              placeholder="Conte algum detalhe sobre o atendimento"
+            ></textarea>
+          </div>
+
+          <button class="button" type="submit">
+            ENVIAR SOLICITAÇÃO <span>↗</span>
+          </button>
+
+          <p class="login-note">
+            Demonstração visual: este formulário ainda não grava reservas.
+          </p>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- TABELA DE HORÁRIOS -->
+    <section class="section shell" id="horarios">
+
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">04 / DISPONIBILIDADE</p>
+          <h2>Horários da <em>equipe.</em></h2>
+        </div>
+
+        <p>
+          Exemplo de uma tabela de horários para ajudar o cliente
+          a visualizar a disponibilidade dos profissionais.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+
+          <thead>
+            <tr>
+              <th>HORÁRIO</th>
+              <th>ANA SOUZA</th>
+              <th>BRUNO LIMA</th>
+              <th>CAMILA ROCHA</th>
+              <th>JOANA MARTINS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>08:00</td>
+              <td><span class="status available">Livre</span></td>
+              <td><span class="status busy">Reservado</span></td>
+              <td><span class="status available">Livre</span></td>
+              <td><span class="status available">Livre</span></td>
+            </tr>
+
+            <tr>
+              <td>09:00</td>
+              <td><span class="status busy">Reservado</span></td>
+              <td><span class="status available">Livre</span></td>
+              <td><span class="status available">Livre</span></td>
+              <td><span class="status busy">Reservado</span></td>
+            </tr>
+
+            <tr>
+              <td>10:00</td>
+              <td><span class="status available">Livre</span></td>
+              <td><span class="status available">Livre</span></td>
+              <td><span class="status busy">Reservado</span></td>
+              <td><span class="status available">Livre</span></td>
+            </tr>
+
+            <tr>
+              <td>11:00</td>
+              <td><span class="status available">Livre</span></td>
+              <td><span class="status busy">Reservado</span></td>
+              <td><span class="status available">Livre</span></td>
+              <td><span class="status available">Livre</span></td>
+            </tr>
+
+            <tr>
+              <td>14:00</td>
+              <td><span class="status busy">Reservado</span></td>
+              <td><span class="status available">Livre</span></td>
+              <td><span class="status available">Livre</span></td>
+              <td><span class="status busy">Reservado</span></td>
+            </tr>
+
+            <tr>
+              <td>15:00</td>
+              <td><span class="status available">Livre</span></td>
+              <td><span class="status available">Livre</span></td>
+              <td><span class="status busy">Reservado</span></td>
+              <td><span class="status available">Livre</span></td>
+            </tr>
+
+            <tr>
+              <td>16:00</td>
+              <td><span class="status available">Livre</span></td>
+              <td><span class="status busy">Reservado</span></td>
+              <td><span class="status available">Livre</span></td>
+              <td><span class="status available">Livre</span></td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <p class="login-note">
+        Os horários são exemplos fictícios e não representam disponibilidade em tempo real.
+      </p>
+
+    </section>
+
+    <!-- OBJETIVOS E BENEFÍCIOS -->
+    <section class="section shell" id="objetivos">
+
+      <div class="objectives">
+
+        <div>
+          <p class="eyebrow">05 / NOSSA PROPOSTA</p>
+
+          <h2>
+            Mais praticidade.<br>
+            <em>Menos complicação.</em>
+          </h2>
+
+          <p class="hero-copy">
+            O objetivo do Fio & Forma é facilitar a vida dos clientes
+            e dos prestadores de serviços, tornando o agendamento e
+            a organização dos atendimentos mais simples.
+          </p>
+        </div>
+
+        <div class="objective-list">
+
+          <article class="objective-item">
+            <b>01 / CLIENTES</b>
+            <h3>Fácil de agendar</h3>
+            <p>
+              Permite encontrar serviços, escolher profissionais
+              e consultar horários.
+            </p>
+          </article>
+
+          <article class="objective-item">
+            <b>02 / PROFISSIONAIS</b>
+            <h3>Agenda organizada</h3>
+            <p>
+              Ajuda a visualizar os atendimentos e organizar
+              a rotina de trabalho.
+            </p>
+          </article>
+
+          <article class="objective-item">
+            <b>03 / COMUNICAÇÃO</b>
+            <h3>Informações claras</h3>
+            <p>
+              Reúne serviços, preços, profissionais e horários
+              em um só lugar.
+            </p>
+          </article>
+
+          <article class="objective-item">
+            <b>04 / EXPANSÃO</b>
+            <h3>Outros segmentos</h3>
+            <p>
+              A estrutura pode ser adaptada para estética,
+              manutenção, vendas e outros serviços.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA DE LOGIN -->
+    <section class="section shell" id="login">
+
+      <div class="login-area">
+
+        <div>
+          <p class="eyebrow">06 / ÁREA DO CLIENTE</p>
+
+          <h2 class="section-head" style="display:block; margin:0;">
+            Entre para<br>
+            <em>continuar.</em>
+          </h2>
+
+          <p>
+            Esta é uma tela de login demonstrativa para representar
+            a futura área do cliente, onde será possível acompanhar
+            reservas e informações pessoais.
+          </p>
+        </div>
+
+        <form class="login-card" action="#" method="get">
+
+          <h3>Bem-vindo!</h3>
+
+          <div class="field">
+            <label for="login-email">E-mail</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              placeholder="seuemail@exemplo.com"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="login-senha">Senha</label>
+            <input
+              id="login-senha"
+              name="senha"
+              type="password"
+              placeholder="Digite sua senha"
+              required
+            >
+          </div>
+
+          <button class="button" type="submit">
+            ENTRAR NA CONTA <span>↗</span>
+          </button>
+
+          <p class="login-note">
+            Login ilustrativo. Não há autenticação ou cadastro real
+            nesta versão em HTML/CSS.
+          </p>
+
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ E INTEGRANTES -->
+  <footer class="footer shell">
+
+    <div>
+      <a class="brand" href="#inicio">
+        <span class="brand-mark">F</span>
+        <span>
+          FIO & FORMA
+          <small>HAIR CLUB / STUDIO</small>
+        </span>
+      </a>
+
+      <p>
+        Seu cabelo. Seu momento. Seu estilo.
+      </p>
+    </div>
+
+    <div>
+      <p class="eyebrow">INTEGRANTES DO GRUPO</p>
+
+      <div class="members">
+        <span>Lara Beatriz</span>
+        <span>Ítalo Francisco</span>
+        <span>Pablo Cauã</span>
+        <span>José Maicon</span>
+        <span>Maria Clara</span>
+        <span>Kelvin Gois</span>
+      </div>
+
+      <p class="class-name">2 REDES B</p>
+    </div>
+
+  </footer>
+
+</body>
+</html>
