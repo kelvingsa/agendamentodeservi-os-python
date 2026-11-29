@@ -759,42 +759,82 @@
 
         // Execução e renderização inicial
         mudarTema('lavanda');
-    </script>
-</body>
-</html>
+  
 <style>
-/* Estilo dos integrantes do projeto */
-.footer .team {
+/* RODAPÉ DO ATELIÊ */
+
+.footer {
+    border-top: 1px solid #e4e3dc;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    align-items: start;
+    gap: 30px;
+    padding: 30px 0 35px;
+    width: 100%;
+}
+
+.footer-brand p {
+    max-width: 220px;
+    color: #777970;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.team {
     text-align: center;
 }
 
-.footer .team-list {
+.team-list {
     list-style: none;
     padding: 0;
-    margin: 12px 0;
+    margin: 14px 0;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px 20px;
+    gap: 12px 20px;
 }
 
-.footer .team-list li {
-    font-size: 10px;
+.team-list li {
     color: #5f6259;
+    font-size: 10px;
 }
 
-.footer .team-class {
-    margin-top: 15px;
-    font-size: 10px;
+.team-class {
+    margin-top: 17px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
     color: #637b54;
 }
+
+/* ADAPTAÇÃO PARA CELULARES */
+
+@media (max-width: 650px) {
+    .footer {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .team {
+        text-align: left;
+    }
+
+    .team-list {
+        justify-content: flex-start;
+    }
+}
+</style>
+
+<!-- RODAPÉ DO SITE -->
+
 <footer class="footer">
 
     <div class="footer-brand">
+
         <a class="brand" href="#">
             <span class="brand-mark">a.</span>
+
             <span>
                 ateliê
                 <small>AGENDA & ESTILO</small>
@@ -805,9 +845,11 @@
             Tecnologia e praticidade para conectar
             clientes e prestadores de serviços.
         </p>
+
     </div>
 
     <div class="team">
+
         <p class="project-eyebrow">INTEGRANTES</p>
 
         <ul class="team-list">
@@ -820,6 +862,7 @@
         </ul>
 
         <p class="team-class">2 REDES B</p>
+
     </div>
 
 </footer>
